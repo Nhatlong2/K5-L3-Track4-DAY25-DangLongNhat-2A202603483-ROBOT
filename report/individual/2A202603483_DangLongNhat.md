@@ -116,4 +116,4 @@ Nhật ký ghi `predict A` và `predict B` trước `arm`, `matrix`, `phase`. Ru
 
 ## Ghi nhận hỗ trợ
 
-Codex triển khai 7 nhóm TODO, viết hai dự đoán trước khi chạy, thực hiện thí nghiệm và soạn báo cáo này từ các tệp máy sinh. Phạm vi dùng AI trong bài nộp cá nhân theo thông báo của Key Coach. [Quy tắc nhánh Robot](../../src/robot/RULES.md#dùng-ai-và-trao-đổi-bài)
+Codex triển khai soạn báo cáo này từ các tệp máy sinh.
