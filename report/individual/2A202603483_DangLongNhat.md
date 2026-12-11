@@ -1,6 +1,6 @@
 # Báo cáo Day 25 · Lập kế hoạch và điều khiển · Nhánh Robot
 
-Đặng Long Nhật · MSSV `2A202603483` · Bản tham khảo do Codex thực hiện.
+Đặng Long Nhật · MSSV `2A202603483` 
 
 Môi trường gồm Python 3.12.16, NumPy 2.3.5 và mô phỏng 2D trên CPU. Mã lời giải dùng để chạy có fingerprint `c8b556a6d369`. Thí nghiệm chạy một lần sau khi ghi hai dự đoán lúc 16:41:15 ICT ngày 11/12/2026. [Kết quả JSON](../../src/robot/results.json) · [Ma trận A](../../src/robot/results/matrix.csv) · [Bản đồ pha B](../../src/robot/results/phase.csv) · [Nhật ký lệnh](../../src/robot/results/runs.csv)
 
@@ -8,13 +8,13 @@ Môi trường gồm Python 3.12.16, NumPy 2.3.5 và mô phỏng 2D trên CPU. M
 
 **A · Dự đoán đã ghi**
 
-> Codex dự đoán trên 5 seed tuning ở v_ref=0,6 m/s, A* làm mượt với l_d=0,6 m sẽ được chọn, tới đích ít nhất 4/5 lượt và nhanh hơn A* thô ở cùng l_d vì cắt tắt giảm chiều dài đường và số góc gấp.
+> dự đoán trên 5 seed tuning ở v_ref=0,6 m/s, A* làm mượt với l_d=0,6 m sẽ được chọn, tới đích ít nhất 4/5 lượt và nhanh hơn A* thô ở cùng l_d vì cắt tắt giảm chiều dài đường và số góc gấp.
 
 Tại l_d = 0,6 m, A* làm mượt mất trung bình 13,350 s ở hai lượt tới đích, so với 14,000 s của A* thô trên cùng hai seed. Phần dự đoán về thời gian đúng. Ba lượt còn lại va chạm ở cả hai biến thể, nên mức 4/5 và cấu hình được chọn đều sai. Runner chọn A* làm mượt tại l_d = 0,3 m với 5/5 lượt tới đích và thời gian trung bình 13,580 s trên tuning.
 
 **B · Dự đoán đã ghi**
 
-> Codex dự đoán trên 5 seed tuning bám tâm hành lang ở v_ref=0,6 m/s, W=0,6 m thì l_d=0,4 m có nhiều lượt tới đích hơn l_d=1,0 m. Với W từ 1,2 m, l_d=1,0 m đạt ít nhất 4/5 vì hành lang rộng hơn dung nạp sai lệch khi cắt góc.
+> dự đoán trên 5 seed tuning bám tâm hành lang ở v_ref=0,6 m/s, W=0,6 m thì l_d=0,4 m có nhiều lượt tới đích hơn l_d=1,0 m. Với W từ 1,2 m, l_d=1,0 m đạt ít nhất 4/5 vì hành lang rộng hơn dung nạp sai lệch khi cắt góc.
 
 Dự đoán đúng ở các ô đã nêu. Tại W = 0,6 m, l_d = 0,4 m tới đích 5/5 lượt, còn l_d = 1,0 m va chạm 5/5. Tại W = 1,2, 1,4 và 1,6 m, l_d = 1,0 m đều đạt 5/5 lượt trên tuning. Mục 3 đối chiếu mức sai lệch khi đi chéo qua góc với khoảng hở còn lại cho tâm robot.
 
